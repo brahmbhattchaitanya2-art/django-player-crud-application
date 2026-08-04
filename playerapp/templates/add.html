@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Player</title>
+</head>
+<body>
+
+<a href="{% url "home" %}">Home</a>
+<a href="{% url "welcome" %}">Welcome</a>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <textarea name="name">Player Name</textarea>
+
+    <textarea name="test">Test Innings</textarea>
+
+    <textarea name="run">Runs</textarea>
+    <textarea name="email">Email</textarea>
+    <input type="date" name="date"></input>
+
+
+    <button type="submit">Edit Player</button>
+
+</form>

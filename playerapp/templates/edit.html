@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Player</title>
+</head>
+<body>
+
+<a href="#">Home</a>
+<a href="{% url "welcome" %}">Welcome</a>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <textarea name="name">{{ p.name }}</textarea>
+
+    <textarea name="test">{{ p.test }}</textarea>
+
+    <textarea name="run">{{ p.run }}</textarea>
+    <textarea name="email">{{ p.email }}</textarea>
+    <input type="date" name="date">{{ p.date|date:'d-m-Y' }}</input>
+
+    <button type="submit">Edit Player</button>
+
+</form>

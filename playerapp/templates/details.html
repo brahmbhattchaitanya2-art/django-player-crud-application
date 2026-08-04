@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Details</title>
+</head>
+<body>
+
+    {% extends "home.html" %}
+
+    {% block content %}
+
+<a href="{% url "home" %}">Home</a>
+<a href="{% url "welcome" %}">Welcome</a>
+
+<h1>{{ p.name }}</h1>
+<h1>{{ p.date }}</h1>
+
+<h1>{{ p.email }}</h1>
+
+<h3>Run:{{ p.run }}</h3>
+<h3>Test:{{ p.test }}</h3>
+{% endblock %}
+
+</body>
+</html>

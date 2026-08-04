@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+{% comment %} navbar {% endcomment %}
+
+{% include "nav.html" %}
+<hr>
+
+<head>
+    <title>Home</title>    
+</head>
+
+<h1>MY Website @Chaitanya</h1>
+{% block content %}
+
+<body>
+
+<a href="{% url  'home' %}">Home</a>
+<a href="{% url "welcome"  %}">Welcome</a>
+
+<form>
+    <input type="search" name="q" >
+    <button type="submit">Search</button>
+</form>
+
+<table border="1">
+
+    <h1>Total Player {{ play.count }}</h1>
+    <tr>
+        <th>Name</th>
+        <th>Test Innings</th>
+        <th>Runs</th>
+        <th>Email</th>
+        <th>Date</th>
+        
+
+
+        <th>Actions</th>
+    </tr>
+{% for i in play%}
+    <tr>
+
+       
+        <td><a href="{% url "details" i.id %}">{{ i.name }}</a> </td>
+        <td>{{ i.test }} </td>
+        <td>
+            {%if i.run > 500 %}
+            <span style="color:green">{{ i.run }} <span>
+                {% else %}
+                <span style="color:red">{{ i.run }} <span>
+                {% endif %}
+
+            </td>
+        <td>{{ i.email }} </td>
+        <td>{{ i.date }} </td>
+
+        
+
+        <td>
+            <a href="{% url "edit" i.id %}">Edit</a>
+        </td>
+
+        <td>
+            <a href="{% url "delete" i.id %}">Delete</a>
+        </td>
+    </tr>
+{% endfor %}
+</table>
+
+<a href="{% url "add" %}">Add Player</a>
+<a href="{% url "logout_view" %}">Logout</a>
+
+
+
+ {% endblock %} 
+
+
+ <hr>
+
+<footer>CopyRights@ Chaitanya</footer>
+
+
+
+
+</body>
+</html>
